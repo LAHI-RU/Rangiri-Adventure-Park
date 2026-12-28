@@ -1,3 +1,6 @@
+/* Centre the group near the lake, stopping at the bottom edge on narrow screens. */
+.mast > img { object-position: center max(100%, calc(50% - 22vw)); }
+
 .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
 .filters button {
   font-size: .95rem;

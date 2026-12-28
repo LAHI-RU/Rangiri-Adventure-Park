@@ -362,7 +362,22 @@ body:has(dialog[open]) .whatsapp-chat { visibility: hidden; }
 .contact :is(input, textarea):user-invalid { border-color: #b73526; }
 .contact textarea { resize: vertical; min-height: 100px; }
 .contact form button { justify-self: start; margin-top: 22px; }
-.map { border: none; display: block; width: 100%; height: clamp(320px,32vw,500px); }
+/* Contact map */
+.park-map {
+  margin-block: 0 var(--space);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px #103e2a0e;
+}
+.park-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(350px, 32vw, 470px);
+  border: 0;
+  background: #e6efe4;
+}
 
 /* Site footer */
 footer { background: #edf2e9; border-top: 1px solid var(--line); font-size: .94rem; }

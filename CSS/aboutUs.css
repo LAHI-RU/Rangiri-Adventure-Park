@@ -1,3 +1,16 @@
+.mast { display: grid; align-items: center; min-height: 22vw; }
+.mast > img {
+  left: auto;
+  width: 75%;
+  object-position: center max(100%, calc(50% - 9vw));
+}
+.mast::before { background: linear-gradient(90deg, #052b20 25%, #052b2099 43%, #052b201a 65%); }
+@media (max-width: 640px) {
+  .mast { padding-block: 28px clamp(142px, 39vw, 215px); }
+  .mast > img { width: 100%; object-position: center 66%; }
+  .mast::before { background: linear-gradient(#052b20de, #052b2099 38%, #052b2014 68%); }
+}
+
 .stories { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; margin-top: 32px; }
 .stories img { width: auto; max-width: min(100%,300px); height: 68px; object-fit: contain; margin-bottom: 24px; }
 @media (max-width: 740px) {
