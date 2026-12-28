@@ -81,6 +81,22 @@ p + .button, p + .more { margin-top: 22px; }
 .round .icon { width: 22px; height: 22px; }
 .round:hover, .watch:hover .round { background: white; color: var(--forest); }
 
+/* First visit and refresh */
+.park-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgb(250 249 243 / 58%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.park-loader img {
+  width: min(38vmin, 160px);
+  aspect-ratio: 1;
+}
+
 /* Navigation */
 .skip { position: fixed; z-index: 4; left: 1rem; top: -100px; padding: 1rem; background: white; }
 .skip:focus { top: 1rem; }
@@ -121,7 +137,56 @@ nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
   z-index: -1;
   background: linear-gradient(90deg,#001d16df, #001e167a 46%, #08241508 79%), linear-gradient(0deg,#001b175c, transparent 36%);
 }
-.hero > img:first-child { object-position: 50% 60%; }
+.hero { overflow: clip; touch-action: pan-y pinch-zoom; }
+.hero [data-scene="river"] {
+  object-position: 50% 60%;
+  --from: translate(1%, .5%) scale(1.05);
+  --to: translate(-1.8%, -1.4%) scale(1.12);
+}
+.hero [data-scene="climb"] {
+  object-position: 54% 38%;
+  --from: translate(.6%, 2.8%) scale(1.09);
+  --to: translate(-1%, -2.6%) scale(1.14);
+}
+.hero [data-scene="paddlers"] {
+  object-position: 65% 42%;
+  --from: translate(-2.5%, 0) scale(1.1);
+  --to: translate(2.5%, -.6%) scale(1.08);
+}
+.hero [data-scene="paintball"] {
+  object-position: 50% 62%;
+  --from: translateY(-1%) scale(1.1);
+  --to: translateY(0) scale(1.035);
+}
+.hero [data-scene="zipline"] {
+  object-position: 59% 44%;
+  --from: translate(3.5%, -2%) scale(1.12);
+  --to: translate(-3.5%, 2%) scale(1.1);
+}
+@media (orientation: portrait) {
+  .hero [data-scene="zipline"] {
+    --from: translate(1%, -1.5%) scale(1.07);
+    --to: translate(-1%, 2%) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Pause outgoing photos in place so they don't jump during the crossfade. */
+  .hero > img {
+    animation: hero-pan 15s ease-in-out infinite alternate paused;
+    transition: opacity .65s, translate .65s ease-out;
+  }
+  .hero > img.current {
+    animation-play-state: running;
+    translate: var(--pan, 0 0);
+  }
+  @keyframes hero-pan {
+    from { transform: var(--from); }
+    to { transform: var(--to); }
+  }
+  @media (pointer: coarse) {
+    .hero > img { transition-duration: .65s, .12s; }
+  }
+}
 .hero::after, .mast::after {
   content: "";
   position: absolute;

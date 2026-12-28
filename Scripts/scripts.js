@@ -8,6 +8,29 @@ if (hero) {
   new ResizeObserver(() => {
     hero.style.setProperty("--header-height", header.getBoundingClientRect().height + "px");
   }).observe(header);
+
+  // Shift only the photograph. Leave the headline and carousel controls stationary.
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let touchStart;
+  hero.addEventListener("pointerdown", event => {
+    if (event.pointerType === "touch") touchStart = event.clientX;
+  });
+  hero.addEventListener("pointermove", event => {
+    if (reducedMotion.matches || !event.isPrimary) return;
+    const bounds = hero.getBoundingClientRect();
+    let x = 1 - 2 * (event.clientX - bounds.left) / bounds.width;
+    let y = 1 - 2 * (event.clientY - bounds.top) / bounds.height;
+    if (event.pointerType === "touch") {
+      x = Math.max(-1, Math.min(1, (event.clientX - touchStart) / 80));
+      y = 0;
+    }
+    hero.querySelector(".current").style.setProperty("--pan", `${x}% ${y}%`);
+  });
+  function centerPhoto() {
+    hero.querySelector(".current").style.removeProperty("--pan");
+  }
+  hero.addEventListener("pointerleave", centerPhoto);
+  hero.addEventListener("pointercancel", centerPhoto);
 }
 
 function setMenu(open) {
@@ -29,7 +52,7 @@ document.addEventListener("keydown", event => {
 });
 matchMedia("(max-width: 1000px)").addEventListener("change", () => setMenu(false));
 
-// Photos share button, keyboard and touch controls. Only the visitor advances them.
+// Photos share button, keyboard and touch controls.
 function connectControls(container, move) {
   container.querySelector(".previous").addEventListener("click", () => move(-1));
   container.querySelector(".next").addEventListener("click", () => move(1));
@@ -53,7 +76,9 @@ function connectControls(container, move) {
 
 document.querySelectorAll(".carousel").forEach(carousel => {
   const slides = [...carousel.querySelectorAll("img")];
+  const interval = Number(carousel.dataset.interval);
   let current = 0;
+  let timer;
   const dots = slides.map((slide, index) => {
     const button = document.createElement("button");
     button.setAttribute("aria-label", "Show " + slide.alt);
@@ -62,15 +87,23 @@ document.querySelectorAll(".carousel").forEach(carousel => {
     return button;
   });
 
+  function scheduleNext() {
+    clearTimeout(timer);
+    if (interval > 0 && !document.hidden) timer = setTimeout(() => show(current + 1), interval);
+  }
+
   function show(index) {
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       const active = current === i;
+      if (!active) slide.style.removeProperty("--pan");
       slide.classList.toggle("current", active);
       slide.setAttribute("aria-hidden", String(!active));
       dots[i].setAttribute("aria-pressed", String(active));
     });
+    scheduleNext();
   }
+  if (interval > 0) document.addEventListener("visibilitychange", scheduleNext);
   show(0);
   connectControls(carousel, step => show(current + step));
 });

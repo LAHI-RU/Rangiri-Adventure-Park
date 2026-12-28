@@ -14,10 +14,11 @@
   <link rel="icon" type="image/png" sizes="48x48" href="../Assets/Images/logos/rangiri-48.png">
   <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../Assets/Images/logos/rangiri-180.png">
   <link rel="preload" as="font" href="../Assets/Fonts/anton.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../CSS/styles.css?v=22">
-  <script defer src="../Scripts/scripts.js?v=5"></script>
+  <link rel="stylesheet" href="../CSS/styles.css?v=31">
+  <script defer src="../Scripts/scripts.js?v=8"></script>
 </head>
 <body>
+  <script src="../Scripts/loader.js"></script>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
@@ -34,12 +35,12 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero carousel" aria-label="Park highlights" aria-roledescription="carousel">
-      <img src="../Assets/Images/img-slide-3.jpg" alt="Rafting between forested banks" fetchpriority="high" class="current">
-      <img src="../Assets/Images/img-slide-6.jpg" alt="Climbing a sunlit rock face" loading="lazy" aria-hidden="true">
-      <img src="../Assets/Images/imge-slide-7.jpg" alt="Paddlers at Ibbankatuwa Reservoir" loading="lazy" aria-hidden="true">
-      <img src="../Assets/Images/img-slide-9.jpg" alt="A paintball team at the park" loading="lazy" aria-hidden="true">
-      <img src="../Assets/Images/img-slide-8.jpg" alt="Zip lining over the lawn" loading="lazy" aria-hidden="true">
+    <section class="hero carousel" data-interval="30000" aria-label="Park highlights" aria-roledescription="carousel">
+      <img data-scene="river" src="../Assets/Images/img-slide-3.jpg" alt="Rafting between forested banks" fetchpriority="high" class="current">
+      <img data-scene="climb" src="../Assets/Images/img-slide-6.jpg" alt="Climbing a sunlit rock face" loading="lazy" aria-hidden="true">
+      <img data-scene="paddlers" src="../Assets/Images/imge-slide-7.jpg" alt="Paddlers at Ibbankatuwa Reservoir" loading="lazy" aria-hidden="true">
+      <img data-scene="paintball" src="../Assets/Images/img-slide-9.jpg" alt="A paintball team at the park" loading="lazy" aria-hidden="true">
+      <img data-scene="zipline" src="../Assets/Images/img-slide-8.jpg" alt="Zip lining over the lawn" loading="lazy" aria-hidden="true">
       <div class="wrap hero-content">
         <p class="location"><svg class="icon pin" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Dambulla, Sri Lanka</p>
         <h1>Rangiri <span>Adventure Park</span></h1>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="scene"><circle cx="100" cy="100" r="86"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fff0ca"/>
+      <stop offset="1" stop-color="#fffdf2"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#9cd7bc"/>
+      <stop offset="1" stop-color="#388f79"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#scene)">
+    <path fill="url(#sky)" d="M0 0h200v120H0z"/>
+    <circle fill="#ffb631" cx="135" cy="62" r="20"/>
+    <path fill="none" stroke="#114c31" stroke-width="2.6" stroke-linecap="round" d="M62 46q6-1 10 5 2-7 9-8m3-9q4 0 7 4 2-5 7-5"/>
+    <path fill="#bbcf9f" d="M0 100 35 79Q46 69 62 84L87 99Q99 102 121 83T155 78L200 98V130H0Z"/>
+    <path fill="#77a77b" d="M0 79Q33 53 54 78T114 108Q132 104 150 89T200 72V122H0Z"/>
+    <path fill="#316f53" d="M0 75Q34 76 54 96T95 118Q140 115 160 100T200 82V122H0Z"/>
+    <g fill="#114c31">
+      <path d="M0 94Q22 93 44 108T82 120H0ZM200 93Q175 99 159 112L127 120H200Z"/>
+      <path d="M30 109Q41 91 39 71L42 70Q46 91 37 111Z"/>
+      <path d="M41 72Q23 70 17 82 17 64 36 68 21 57 12 65 21 48 40 65 36 49 24 45 39 43 44 64 55 44 69 56 55 55 46 67 63 59 69 76 56 67 45 71 59 74 55 89 50 77 41 72Z"/>
+    </g>
+    <path fill="url(#lake)" d="M0 119H200V200H0Z"/>
+    <g stroke="#edfff0" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-44 0" dur="1.1s" repeatCount="indefinite"/>
+      <path id="ripples" d="M0 128h13m8 41h18m-30-12h9"/>
+      <use href="#ripples" x="44"/><use href="#ripples" x="88"/><use href="#ripples" x="132"/><use href="#ripples" x="176"/><use href="#ripples" x="220"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-2 0;2 2;-2 0" dur="1.1s" repeatCount="indefinite"/>
+      <ellipse fill="#14553f" opacity=".45" cx="102" cy="146" rx="52" ry="4"/>
+      <!-- Paddler, life jacket and helmet -->
+      <g fill="#103e2a">
+        <path d="M78 130 77 106Q77 90 87 85L88 81Q79 67 95 66 102 66 102 75L105 79H102Q102 86 96 85L95 90 99 115 119 121 127 132Z"/>
+        <path d="M84 75Q81 61 94 61 103 61 105 70L108 71V73Z" fill="#ffb631" stroke="#103e2a" stroke-linejoin="round" stroke-width="2.5"/>
+        <path d="M76 115 78 95Q80 86 88 86L96 89 99 110Z" fill="#ffb631" stroke="#103e2a" stroke-width="3"/>
+        <path d="M77 104 98 99 99 103 77 108Z"/>
+      </g>
+      <path fill="#ffb631" stroke="#103e2a" stroke-width="3.5" stroke-linejoin="round" d="M30 120Q99 135 171 118 163 137 141 143H58Q39 137 30 120Z"/>
+      <path d="M47 134Q99 140 155 133L142 141H58Z" fill="#ed8523"/>
+      <path d="M22 140h24m-8 5h35m57 0h34" fill="none" stroke="#f5fff1" stroke-width="3" stroke-linecap="round"/>
+      <!-- Both hands follow the paddle through the stroke and recovery. -->
+      <g stroke="#103e2a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M93 94 106 100 110 92">
+          <animate attributeName="d" dur="1.1s" repeatCount="indefinite" values="M93 94 106 100 110 92;M93 94 105 100 110 92;M93 94 105 100 110 92;M93 94 103 92 110 79;M93 94 106 100 110 92"/>
+        </path>
+        <path d="M86 94 104 112 126 115">
+          <animate attributeName="d" dur="1.1s" repeatCount="indefinite" values="M86 94 104 112 126 115;M86 94 91 116 110 120;M86 94 79 109 94 115;M86 94 92 109 110 107;M86 94 104 112 126 115"/>
+        </path>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="110 92;110 92;110 92;110 79;110 92" dur="1.1s" repeatCount="indefinite"/>
+        <g stroke="#103e2a" stroke-linecap="round" fill="#114c31">
+          <animateTransform attributeName="transform" type="rotate" values="-35;0;35;0;-35" dur="1.1s" repeatCount="indefinite"/>
+          <path d="M0 0V53M-3 0H3" stroke-width="4"/>
+          <rect x="-5" y="44" width="10" height="19" rx="4" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <circle cx="100" cy="100" r="95" stroke="#dce8dc"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="-90 100 100" to="270 100 100" dur="1.1s" repeatCount="indefinite"/>
+      <circle cx="100" cy="100" r="95" stroke="#114c31" stroke-dasharray="159 438"/>
+      <circle cx="100" cy="100" r="95" stroke="#ffb631" stroke-dasharray="36 561" stroke-dashoffset="-172"/>
+    </g>
+  </g>
+</svg>
