@@ -21,4 +21,4 @@ Visit [the local website](http://127.0.0.1:5501/). No build step is needed.
 - The current [package guide](Assets/Pdf/Rangiri-Adventure-Park-Packages.pdf) is linked from the home, adventure and contact pages.
 - Email links go to the promotions inbox. The adventure and contact forms use the existing FormSubmit recipient. Verify email delivery on the deployed domain with the inbox owner.
 - The Contact Us page embeds Google Maps at the park’s exact coordinates. If the park moves, update the iframe in `Views/contactUs.html` and the Google Maps links on all six pages together.
-- The video player, Google Maps, Facebook and FormSubmit need an internet connection.
+- The video player, Google Maps, Facebook, TikTok and FormSubmit need an internet connection.

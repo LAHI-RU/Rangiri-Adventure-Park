@@ -379,18 +379,22 @@ body:has(dialog[open]) .whatsapp-chat { visibility: hidden; }
 .contact address small { display: block; font-size: .85rem; font-weight: 500; color: var(--body); margin-bottom: 2px; }
 .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
 .contact-actions .button { min-height: 46px; padding: 12px 22px; }
-.contact-actions .facebook-link { width: 46px; height: 46px; }
-.facebook-link {
+.social-links { display: flex; gap: 12px; }
+.contact-actions .social-links a { width: 46px; height: 46px; }
+.social-links a {
   display: block;
   width: 44px;
   height: 44px;
-  background: var(--green) url("../Assets/Vectors/facebook.svg") center / 27px 27px no-repeat;
+  background: var(--green) center / 27px 27px no-repeat;
   border-radius: 10px;
   transition: background-color .2s;
 }
+.social-links .facebook-link { background-image: url("../Assets/Vectors/facebook.svg"); }
+.social-links .tiktok-link { background-image: url("../Assets/Vectors/tiktok.svg"); }
 .facebook-link:hover, .facebook-link:focus-visible {
   background-color: #0866ff;
 }
+.tiktok-link:hover, .tiktok-link:focus-visible { background-color: #000; }
 .contact form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -462,7 +466,7 @@ footer h3::after {
   border-radius: 2px;
   background: #f1a119;
 }
-.footer-grid a:where(:not(.brand, .facebook-link)) {
+.footer-grid a:where(:not(.brand, .social-links a)) {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -564,7 +568,7 @@ dialog::backdrop { background: #00160fcc; }
   .footer-intro { display: contents; }
   .footer-intro > * { grid-column: 1 / -1; }
   .footer-intro p { max-width: none; padding-bottom: 24px; margin-bottom: 10px; border-bottom: 1px solid #cbd7cb; }
-  .footer-intro .facebook-link { order: 1; }
+  .footer-intro .social-links { order: 1; }
   .footer-contact { grid-column: 1 / -1; border-top: 1px solid #cbd7cb; margin-top: 10px; padding-top: 24px; }
   .copyright {
     --chat-clearance: 0px;
