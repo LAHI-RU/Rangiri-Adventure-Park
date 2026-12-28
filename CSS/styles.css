@@ -80,8 +80,9 @@ p + .button, p + .more { margin-top: 22px; }
 .skip { position: fixed; z-index: 4; left: 1rem; top: -100px; padding: 1rem; background: white; }
 .skip:focus { top: 1rem; }
 header { background: white; position: relative; z-index: 2; }
-.bar { display: flex; justify-content: space-between; align-items: center; min-height: clamp(78px,6.2vw,96px); gap: 20px; }
-.brand { display: block; width: clamp(217px,19.4vw,300px); }
+.bar { display: flex; justify-content: space-between; align-items: center; padding-block: 10px; gap: 20px; }
+.brand { display: block; width: clamp(150px, 11.5vw, 172px); }
+.brand img { width: 100%; height: auto; }
 nav { display: flex; gap: clamp(18px,2.15vw,36px); }
 nav a { color: #25392d; position: relative; font-weight: 680; font-size: .96rem; padding: 12px 0; }
 nav a:hover, nav a[aria-current] { color: var(--green); }
@@ -224,7 +225,7 @@ form button { justify-self: start; margin-top: 22px; }
 .map { border: none; display: block; width: 100%; height: clamp(320px,32vw,500px); }
 footer { background: #edf2e9; font-size: .94rem; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr .75fr .75fr 1.45fr; gap: 4%; padding-block: 55px; }
-.footer-grid .brand { width: min(260px,100%); }
+.footer-grid .brand { width: min(164px,100%); }
 footer h3 { font-size: 1.08rem; }
 footer p, footer a:not(.brand) { margin-top: 12px; }
 .copyright { padding: 19px 0; border-top: 1px solid #cbd7cb; font-size: .85rem; }
@@ -248,7 +249,8 @@ dialog::backdrop { background: #00160fcc; }
   .hotline { padding-inline: 16px; }
 }
 @media (max-width: 1000px) {
-  .bar { min-height: 72px; gap: 16px; }
+  .bar { padding-block: 8px; gap: 16px; }
+  .bar .brand { width: 144px; }
   .toggle { display: grid; place-items: center; color: var(--green); width: 42px; height: 44px; order: 1; }
   .toggle .icon { width: 25px; height: 25px; }
   .toggle[aria-expanded="false"] .close, .toggle[aria-expanded="true"] .menu { display: none; }
@@ -285,8 +287,8 @@ dialog::backdrop { background: #00160fcc; }
 }
 @media (max-width: 540px) {
   .wrap { width: 89%; }
-  .bar { gap: 8px; min-height: 68px; }
-  .bar .brand { width: min(55vw,230px); }
+  .bar { gap: 8px; }
+  .bar .brand { width: clamp(120px, 34vw, 134px); }
   .hotline { width: 39px; min-height: 39px; padding: 0; }
   .hotline span { display: none; }
   .toggle { width: 32px; }
