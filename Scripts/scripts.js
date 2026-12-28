@@ -160,7 +160,7 @@ if (lightbox) {
   function showPhoto(index) {
     current = (index + visible.length) % visible.length;
     const photo = visible[current].querySelector("img");
-    lightbox.querySelector("img").src = photo.src;
+    lightbox.querySelector("img").src = photo.dataset.full || photo.src;
     lightbox.querySelector("span").textContent = photo.alt + " · " + (current + 1) + " / " + visible.length;
   }
   photos.forEach(photo => {
