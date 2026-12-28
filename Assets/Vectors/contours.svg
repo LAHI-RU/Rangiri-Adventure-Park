@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" fill="none" stroke="#627c56" stroke-opacity=".12">
+  <defs>
+    <path id="ring" vector-effect="non-scaling-stroke" d="M-300 30C-266-55-152-44-119-140S-91-258 0-235 199-253 220-115 370 30 257 112 178 247 30 228-80 126-174 134-334 115-300 30Z"/>
+    <g id="batch">
+      <use href="#ring"/><use href="#ring" transform="scale(1.055) rotate(1)"/>
+      <use href="#ring" transform="scale(1.11) rotate(2)"/><use href="#ring" transform="scale(1.165) rotate(3)"/>
+    </g>
+  </defs>
+  <g transform="translate(590 130) rotate(-36)">
+    <use href="#batch" transform="scale(.3)"/><use href="#batch" transform="scale(.5) rotate(4)"/>
+    <use href="#batch" transform="scale(.72) rotate(8)"/><use href="#batch" transform="scale(.92) rotate(12)"/>
+    <use href="#batch" transform="scale(1.14) rotate(16)"/><use href="#batch" transform="scale(1.42) rotate(20)"/>
+    <use href="#batch" transform="scale(1.75) rotate(24)"/>
+  </g>
+</svg>

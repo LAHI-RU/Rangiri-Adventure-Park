@@ -1,28 +1,22 @@
-# Rangiri Aqua Website
+# Rangiri Adventure Park
 
-## Overview
-**Rangiri Aqua** is a modern, responsive website developed using **HTML, CSS, and JavaScript**. It showcases the products and services offered by Rangiri Aqua, providing users with an engaging and interactive browsing experience. The website emphasizes a clean design, smooth navigation, and visually appealing elements to enhance user experience.  
+Static website for Rangiri Adventure Park in Dambulla, Sri Lanka. The six pages cover the park, adventure activities, team building, photo gallery, group background and enquiries.
 
----
+## Local preview
 
-## Features
-- Fully **responsive layout** optimized for desktops, tablets, and mobile devices  
-- **Interactive elements** using JavaScript for smooth user interaction  
-- Well-structured **navigation menu** for easy access to all pages  
-- **Styled with CSS** for a modern and professional look  
-- Sections include Home, About, Products, Services, and Contact  
+From the project root, run the following command.
 
----
+```sh
+python3 -m http.server 5501 --bind 127.0.0.1
+```
 
-## Technologies Used
-- **HTML5** – for structuring the website content  
-- **CSS3** – for styling and layout design  
-- **JavaScript** – for interactive features and dynamic content  
+Visit [the local website](http://127.0.0.1:5501/). No build step is needed.
 
----
+## Maintenance
 
-## Installation
-To run the project locally:  
-1. Clone the repository or download the ZIP file.  
-   ```bash
-   git clone <repository-url>
+- Keep the root entry point, Views, CSS, Scripts and Assets together when deploying. Asset names are case-sensitive.
+- The header and footer are static markup shared across the six HTML files. Keep updates in sync.
+- The logo is in `Assets/Images/logos/LOGO.png`. Anton and DM Sans are served locally with their licences in `Assets/Fonts`.
+- The current [package guide](Assets/Pdf/Rangiri-Adventure-Park-Packages.pdf) is linked from the home, adventure and contact pages.
+- Email links go to the promotions inbox. The adventure and contact forms use the existing FormSubmit recipient. Verify email delivery on the deployed domain with the inbox owner.
+- The video player, Google Maps, Facebook and FormSubmit need an internet connection.
