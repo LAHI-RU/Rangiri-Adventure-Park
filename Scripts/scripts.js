@@ -1,6 +1,15 @@
 const menu = document.querySelector(".toggle");
 const nav = document.querySelector("#navigation");
 
+// Reserve the actual header height as the logo and navigation change size.
+const hero = document.querySelector(".hero");
+if (hero) {
+  const header = document.querySelector("header");
+  new ResizeObserver(() => {
+    hero.style.setProperty("--header-height", header.getBoundingClientRect().height + "px");
+  }).observe(header);
+}
+
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
 }
