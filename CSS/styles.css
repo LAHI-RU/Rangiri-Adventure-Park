@@ -329,7 +329,7 @@ h1 { color: white; font-size: clamp(3.4rem,6vw,6rem); }
 }
 
 /* Enquiries and footer */
-.whatsapp-chat {
+.ai-chat, .whatsapp-chat {
   position: fixed;
   z-index: 1;
   right: var(--chat-right);
@@ -337,16 +337,27 @@ h1 { color: white; font-size: clamp(3.4rem,6vw,6rem); }
   width: var(--chat-size);
   height: var(--chat-size);
   border-radius: 50%;
-  background: #25d366 url("../Assets/Vectors/whatsapp.svg") center / 58% auto no-repeat;
+  background-position: center;
+  background-size: 58% auto;
+  background-repeat: no-repeat;
   box-shadow: 0 4px 16px #072d2033, 0 1px 4px #072d2026;
   transition: transform .2s, background-color .2s;
 }
-.whatsapp-chat:hover, .whatsapp-chat:focus-visible {
-  background-color: #16b956;
-  transform: translateY(-2px);
+.ai-chat {
+  bottom: calc(var(--chat-gap) + env(safe-area-inset-bottom, 0px) + var(--chat-size) + 12px);
+  background-color: var(--green);
+  background-image: url("../Assets/Vectors/assistant.svg");
+  background-size: 64% auto;
 }
-.whatsapp-chat:active { transform: scale(.96); }
-body:has(dialog[open]) .whatsapp-chat { visibility: hidden; }
+.whatsapp-chat {
+  background-color: #25d366;
+  background-image: url("../Assets/Vectors/whatsapp.svg");
+}
+.ai-chat:is(:hover, :focus-visible) { background-color: var(--forest); }
+.whatsapp-chat:is(:hover, :focus-visible) { background-color: #16b956; }
+:is(.ai-chat, .whatsapp-chat):is(:hover, :focus-visible) { transform: translateY(-2px); }
+:is(.ai-chat, .whatsapp-chat):active { transform: scale(.96); }
+body:has(dialog[open]) :is(.ai-chat, .whatsapp-chat) { visibility: hidden; }
 .contact h2 + p { max-width: 31em; text-wrap: pretty; }
 .contact address {
   display: grid;
@@ -580,7 +591,7 @@ dialog::backdrop { background: #00160fcc; }
   }
 }
 @media (max-width: 480px) {
-  .copyright { padding-bottom: calc(var(--chat-size) + var(--chat-gap) + 10px + env(safe-area-inset-bottom, 0px)); }
+  .copyright { padding-bottom: calc(2 * var(--chat-size) + var(--chat-gap) + 22px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 540px) {
   .wrap { width: 89%; }

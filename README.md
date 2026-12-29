@@ -11,6 +11,7 @@ A responsive website for planning outdoor adventures and team-building events at
 | Photo gallery | Filter photos by category, enlarge a photo and browse with swipes or arrow keys. |
 | Slideshows | Swipe through park highlights or let the slides advance automatically. |
 | Directions | Find the park and get directions using Google Maps. |
+| Chat | Open the park’s tawk.to assistant using the robot icon above WhatsApp. |
 | Enquiries | Ask about dates, group sizes and availability through the Adventure or Contact Us form. |
 
 ## Local setup
@@ -32,4 +33,4 @@ You’ll need Git and Python 3. No build step or package installation is require
 
 3. **Open [http://127.0.0.1:5501/](http://127.0.0.1:5501/)** in your browser. Press `Ctrl+C` in the terminal to stop the server.
 
-> Google Maps and FormSubmit require internet access. Even in local preview, the enquiry forms use the park’s live FormSubmit address.
+> Google Maps, tawk.to and FormSubmit require internet access. Local previews use the park’s live chat widget and FormSubmit address.

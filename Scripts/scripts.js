@@ -52,6 +52,46 @@ document.addEventListener("keydown", event => {
 });
 matchMedia("(max-width: 1000px)").addEventListener("change", () => setMenu(false));
 
+// Keep the direct chat link usable while the tawk.to widget loads or if it is blocked.
+const whatsapp = document.querySelector(".whatsapp-chat");
+if (whatsapp) {
+  const widget = "6b332956a594d7443f2e4e03/1kavtiv5g";
+  const chat = document.createElement("a");
+  chat.className = "ai-chat";
+  chat.href = `https://tawk.to/chat/${widget}?layout=modern`;
+  chat.target = "_blank";
+  chat.rel = "noopener noreferrer";
+  chat.title = "Chat with the park’s AI assistant";
+  chat.setAttribute("aria-label", chat.title);
+  whatsapp.before(chat);
+
+  const tawk = window.Tawk_API = window.Tawk_API || {};
+  window.Tawk_LoadStart = new Date();
+  tawk.onLoad = () => {
+    if (tawk.isChatMaximized()) chat.hidden = true;
+    else tawk.hideWidget();
+
+    chat.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      tawk.showWidget();
+      tawk.maximize();
+    });
+  };
+  tawk.onChatMaximized = () => { chat.hidden = true; };
+  tawk.onChatMinimized = () => {
+    tawk.hideWidget();
+    chat.hidden = false;
+    chat.focus({ preventScroll: true });
+  };
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://embed.tawk.to/${widget}`;
+  script.crossOrigin = "anonymous";
+  document.head.append(script);
+}
+
 // Photos share button, keyboard and touch controls.
 function connectControls(container, move) {
   container.querySelector(".previous").addEventListener("click", () => move(-1));
