@@ -1,24 +1,35 @@
 # Rangiri Adventure Park
 
-Static website for Rangiri Adventure Park in Dambulla, Sri Lanka. The six pages cover the park, adventure activities, team building, photo gallery, group background and enquiries.
+A responsive website for planning outdoor adventures and team-building events at Rangiri Adventure Park in Dambulla, Sri Lanka. Built with HTML, CSS and vanilla JavaScript.
 
-## Local preview
+## Key functions
 
-From the project root, run the following command.
+| Feature | What visitors can do |
+| --- | --- |
+| Activity explorer | Open an activity card to see a photo and description without leaving the page. |
+| Team building | Explore the LANE programme for schools and corporate teams. |
+| Photo gallery | Filter photos by category, enlarge a photo and browse with swipes or arrow keys. |
+| Slideshows | Swipe through park highlights or let the slides advance automatically. |
+| Directions | Find the park and get directions using Google Maps. |
+| Enquiries | Ask about dates, group sizes and availability through the Adventure or Contact Us form. |
 
-```sh
-python3 -m http.server 5501 --bind 127.0.0.1
-```
+## Local setup
 
-Visit [the local website](http://127.0.0.1:5501/). No build step is needed.
+You’ll need Git and Python 3. No build step or package installation is required.
 
-## Maintenance
+1. **Clone the repository** and enter the project folder.
 
-- Keep the root entry point, Views, CSS, Scripts and Assets together when deploying. Asset names are case-sensitive.
-- The header and footer are static markup shared across the six HTML files. Keep updates in sync.
-- The original artwork is in `Assets/Images/logos/LOGO.png`. The pages use the compact `rangiri.webp` export and the `rangiri-*.png` icons in the same folder. Update these exports together when replacing the logo.
-- Anton and DM Sans are served locally with their licences in `Assets/Fonts`.
-- The current [package guide](Assets/Pdf/Rangiri-Adventure-Park-Packages.pdf) is linked from the home, adventure and contact pages.
-- Email links, the package guide and both FormSubmit enquiry forms use `rangiriadventurepark@gmail.com`. Verify email delivery on the deployed domain with the inbox owner.
-- The Contact Us page embeds Google Maps at the park’s exact coordinates. If the park moves, update the iframe in `Views/contactUs.html` and the Google Maps links on all six pages together.
-- The video player, Google Maps, Facebook, TikTok and FormSubmit need an internet connection.
+   ```sh
+   git clone https://github.com/LAHI-RU/Rangiri-Adventure-Park.git
+   cd Rangiri-Adventure-Park
+   ```
+
+2. **Start the local server** from the project folder.
+
+   ```sh
+   python3 -m http.server 5501 --bind 127.0.0.1
+   ```
+
+3. **Open [http://127.0.0.1:5501/](http://127.0.0.1:5501/)** in your browser. Press `Ctrl+C` in the terminal to stop the server.
+
+> Google Maps and FormSubmit require internet access. Even in local preview, the enquiry forms use the park’s live FormSubmit address.
